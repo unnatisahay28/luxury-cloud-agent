@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXURY CLOUD — Bespoke Travel Sales Agent &amp; CRM Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces, DM Sans, Bodoni Moda, Manrope, Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            travertine: '#FFFFFF',
+            ivory: '#FFFFFF',
+            sandstone: '#155E63',
+            sandstoneDark: '#0F3D4C',
+            tealDeep: '#0F3D4C',
+            tealHover: '#0A2B36',
+            brass: '#155E63',
+            brassLight: '#E6F4F4',
+            terracotta: '#0F3D4C',
+            terracottaSoft: '#EBF6F6',
+            sage: '#155E63',
+            sageSoft: '#E6F4F4',
+            ink: '#0F3D4C',
+            mutedInk: '#275A63',
+            sunYellow: '#F5C400',
+          },
+          fontFamily: {
+            serif: ['var(--font-serif)', 'Fraunces', 'Georgia', 'serif'],
+            sans: ['var(--font-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
+            mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          boxShadow: {
+            editorial: '0 10px 28px -12px rgba(15, 61, 76, 0.22), 0 0 0 1px rgba(15, 61, 76, 0.14)',
+            editorialHover: '0 16px 36px -12px rgba(15, 61, 76, 0.3), 0 0 0 1px rgba(15, 61, 76, 0.25)',
+            phone: '0 24px 48px -16px rgba(15, 61, 76, 0.28), 0 0 0 2px #0F3D4C',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --font-serif: 'Fraunces';
+      --font-sans: 'DM Sans';
+      --font-mono: 'JetBrains Mono';
+      --serif-optical: 'SOFT' 45, 'WONK' 1;
+    }
+
+    /* Solid Yellow Outer Canvas */
+    body {
+      background-color: #F5C400;
+      background-image: none;
+      color: #0F3D4C;
+      font-family: var(--font-sans), 'DM Sans', system-ui, sans-serif;
+      font-optical-sizing: auto;
+    }
+
+    .font-serif {
+      font-family: var(--font-serif), 'Fraunces', Georgia, serif;
+      font-variation-settings: var(--serif-optical);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Teal & White Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F5C400; }
+    ::-webkit-scrollbar-thumb { background: #0F3D4C; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #155E63; }
+
+    /* Crisp White Card with Teal Border */
+    .dossier-card {
+      background: #FFFFFF;
+      border: 1.5px solid #0F3D4C;
+      box-shadow: 0 10px 28px -12px rgba(15, 61, 76, 0.24);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .dossier-card:hover {
+      border-color: #155E63;
+      box-shadow: 0 14px 34px -12px rgba(15, 61, 76, 0.3);
+    }
+
+    /* Dashed Teal Divider */
+    .dashed-rule {
+      border-top: 1px dashed #155E63;
+    }
+
+    /* Underline Teal Input */
+    .editorial-input {
+      background: #FFFFFF;
+      border: 0;
+      border-bottom: 1.5px solid #155E63;
+      border-radius: 0;
+      padding: 0.45rem 0;
+      width: 100%;
+      font-size: 0.875rem;
+      color: #0F3D4C;
+      transition: border-color 0.2s ease;
+    }
+    .editorial-input:focus {
+      outline: none;
+      border-bottom-color: #0A2B36;
+    }
+
+    /* Primary Teal Button */
+    .btn-primary {
+      background: #0F3D4C;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      background: #155E63;
+      box-shadow: 0 10px 22px -8px rgba(15, 61, 76, 0.45);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* Clean Teal-Tinted White WhatsApp Wallpaper */
+    .wa-sunlit-bg {
+      background-color: #F2F9F9;
+      background-image: radial-gradient(rgba(15, 61, 76, 0.12) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Gauge Ring Transition */
+    #scoreRingProgress {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    }
+
+    /* Destination Postcard Transitions */
+    .postcard-banner {
+      transition: background 0.4s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-[#F5C400] text-[#0F3D4C] selection:bg-[#0F3D4C] selection:text-white">
+
+  <!-- TOP TEAL & WHITE HEADER -->
+  <header class="sticky top-0 z-40 bg-white border-b-2 border-[#0F3D4C] shadow-sm">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-9 h-9 rounded-full border-2 border-[#0F3D4C] bg-[#E6F4F4] flex items-center justify-center shrink-0">
+          <!-- Minimalist Compass Rose SVG -->
+          <svg class="w-5 h-5 text-[#0F3D4C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9.5" stroke="#155E63"/>
+            <polygon points="12,3 14.2,9.8 21,12 14.2,14.2 12,21 9.8,14.2 3,12 9.8,9.8" fill="#0F3D4C" fill-opacity="0.16" stroke="#0F3D4C" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="1.5" fill="#0F3D4C"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-2.5">
+            <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.22em] text-[#0F3D4C] leading-none truncate">
+              LUXURY CLOUD
+            </h1>
+            <span class="hidden md:inline-block h-3 w-px bg-[#155E63]/40"></span>
+            <span class="hidden md:inline-block text-[11px] uppercase tracking-[0.2em] text-[#155E63] font-semibold">
+              Private Travel Advisory · AI Concierge Desk
+            </span>
+          </div>
+          <p class="md:hidden text-[10px] uppercase tracking-[0.18em] text-[#155E63] font-semibold mt-0.5 truncate">
+            Private Travel Advisory · AI Concierge
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Font Pairing Switcher Pill -->
+        <div class="hidden xl:flex items-center p-0.5 rounded-full bg-[#E6F4F4] border border-[#0F3D4C]" role="group" aria-label="Font Pairing Switcher">
+          <button type="button" data-font-pair="fraunces" class="font-pair-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0F3D4C] text-white transition-all">
+            Fraunces
+          </button>
+          <button type="button" data-font-pair="bodoni" class="font-pair-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-[#0F3D4C] hover:bg-white transition-all">
+            Bodoni
+          </button>
+          <button type="button" data-font-pair="instrument" class="font-pair-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-[#0F3D4C] hover:bg-white transition-all">
+            Instrument
+          </button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E6F4F4] border border-[#155E63]">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#155E63] opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#0F3D4C]"></span>
+          </span>
+          <span class="text-[11px] font-semibold text-[#0F3D4C] tracking-wide">Concierge Online</span>
+        </div>
+
+        <button
+          id="openPromptModalBtn"
+          type="button"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#0F3D4C] bg-white hover:bg-[#E6F4F4] text-[#0F3D4C] text-xs font-semibold transition-all"
+        >
+          <svg class="w-3.5 h-3.5 text-[#155E63]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span class="hidden sm:inline">View Agent System Prompt</span>
+          <span class="sm:hidden">Prompt</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SCENIC TEAL & WHITE DESTINATION STRIP -->
+  <section class="max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-5">
+    <div id="heroStrip" class="postcard-banner relative rounded-2xl overflow-hidden border-2 border-[#0F3D4C] shadow-editorial px-6 py-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white bg-[#0F3D4C]">
+      <!-- Subtle Decorative Compass Overlay -->
+      <svg class="absolute -right-8 -top-8 w-56 h-56 text-white/10 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="100" cy="100" r="88" stroke-dasharray="4 6"/>
+        <circle cx="100" cy="100" r="62"/>
+        <line x1="100" y1="6" x2="100" y2="194"/>
+        <line x1="6" y1="100" x2="194" y2="100"/>
+      </svg>
+
+      <div class="relative z-10 space-y-1">
+        <div class="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.24em] text-[#E6F4F4] font-medium">
+          <span id="heroCoords" class="font-mono text-[10.5px] tracking-[0.08em]">48.8566° N, 2.3522° E</span>
+          <span class="text-white/50">&bull;</span>
+          <span id="heroSeasonBadge" class="px-2 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10px] tracking-[0.2em]">Peak Summer · June</span>
+        </div>
+        <h2 id="heroTitle" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white leading-tight">
+          Paris &amp; Swiss Alps <span class="italic font-normal text-[#E6F4F4]">Private Dossier</span>
+        </h2>
+      </div>
+
+      <div class="relative z-10 flex items-center gap-3 self-start sm:self-center">
+        <div class="px-3.5 py-2 rounded-xl bg-white text-[#0F3D4C] border border-white text-right shadow-sm">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#155E63] font-semibold">Dossier Reference</p>
+          <p id="dossierRef" class="font-mono text-sm font-semibold tracking-wider text-[#0F3D4C] leading-tight mt-0.5">LC-2026-EU4</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN TWO-COLUMN EDITORIAL WORKSPACE -->
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT COLUMN (40% ~ 5/12): Client Inquiry Desk -->
+      <aside class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+
+        <!-- Scenic Destination Postcard + Inquiry Form -->
+        <div class="dossier-card rounded-2xl overflow-hidden">
+          <!-- Postcard Header Visual -->
+          <div id="postcardVisual" class="postcard-banner relative h-32 px-5 py-4 flex flex-col justify-between text-white bg-[#155E63]">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-white/90">
+              <span>Postcard Dispatch</span>
+              <span id="postcardStamp" class="px-2 py-0.5 rounded border border-white/60 bg-[#0F3D4C]/50 font-semibold tracking-widest">EU · JUN</span>
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <p id="postcardSub" class="text-[11px] text-[#E6F4F4] tracking-wide">Bespoke Family Escape</p>
+                <h3 id="postcardDest" class="font-serif text-2xl font-medium tracking-wide leading-none">Paris → Switzerland</h3>
+              </div>
+              <span class="text-white text-xs font-serif italic" id="postcardDuration">10 Days</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4 bg-white">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-xl font-semibold text-[#0F3D4C]">Client Inquiry Desk</h3>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-[#155E63] font-bold bg-[#E6F4F4] px-2.5 py-0.5 rounded-full border border-[#155E63]/30">Raw WhatsApp</span>
+            </div>
+
+            <!-- Quick-Load Scenario Pills -->
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[#275A63] font-semibold mb-2">Quick-Load Scenarios</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-preset="europe" class="preset-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F3D4C] text-white border border-[#0F3D4C] transition-all">
+                  Europe Family · June
+                </button>
+                <button type="button" data-preset="amalfi" class="preset-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#E6F4F4] text-[#0F3D4C] border border-[#155E63]/40 hover:border-[#0F3D4C] transition-all">
+                  Amalfi Honeymoon
+                </button>
+                <button type="button" data-preset="maldives" class="preset-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#E6F4F4] text-[#0F3D4C] border border-[#155E63]/40 hover:border-[#0F3D4C] transition-all">
+                  Maldives Overwater
+                </button>
+                <button type="button" data-preset="kyoto" class="preset-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#E6F4F4] text-[#0F3D4C] border border-[#155E63]/40 hover:border-[#0F3D4C] transition-all">
+                  Kyoto Autumn
+                </button>
+              </div>
+            </div>
+
+            <!-- Inquiry Textarea -->
+            <div>
+              <label for="inquiryInput" class="sr-only">Raw WhatsApp Inquiry</label>
+              <textarea
+                id="inquiryInput"
+                rows="4"
+                class="w-full rounded-xl bg-[#F2F9F9] border border-[#155E63]/50 focus:border-[#0F3D4C] focus:ring-2 focus:ring-[#0F3D4C]/15 outline-none p-4 text-sm text-[#0F3D4C] leading-relaxed resize-y placeholder:text-[#275A63]/60 transition-all"
+                placeholder="Paste any raw WhatsApp message from a client..."
+              >Hi, we are planning Europe in June for 10 days. Family of 4. We want good hotels, maybe Paris and Switzerland. Budget is flexible but don’t want to overpay.</textarea>
+              <div class="flex items-center justify-between mt-1.5 px-1 text-[11px] text-[#275A63]">
+                <span>Live client-side NLP extraction</span>
+                <span id="charCount">158 chars</span>
+              </div>
+            </div>
+
+            <!-- Analyze Button -->
+            <button id="analyzeBtn" type="button" class="btn-primary w-full py-3.5 px-5 rounded-xl text-sm font-semibold tracking-wide flex items-center justify-center gap-2.5">
+              <svg id="analyzeIcon" class="w-4 h-4 text-[#E6F4F4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+              <span id="analyzeBtnText">Analyze &amp; Prepare Dossier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- E. HUMAN HANDOFF TRIGGER CARD -->
+        <div id="handoffCard" class="rounded-2xl p-5 sm:p-6 border-2 border-[#0F3D4C] bg-white shadow-editorial transition-all">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#155E63] font-bold">E. Human Handoff Trigger</p>
+              <h3 id="handoffTitle" class="font-serif text-xl font-semibold text-[#0F3D4C] mt-0.5">Senior Travel Advisor Escalation</h3>
+            </div>
+            <span id="handoffBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0F3D4C] text-white shrink-0">
+              Escalate
+            </span>
+          </div>
+          <p id="handoffBrief" class="text-xs sm:text-[13px] text-[#0F3D4C]/90 leading-relaxed mb-3.5">
+            Multi-country family itinerary with flexible budget and value-conscious cues. Escalate to a Senior Travel Advisor to curate 5-star family suites and optimize rail vs. flight routing without overpaying.
+          </p>
+          <div class="dashed-rule pt-3 flex flex-wrap gap-1.5" id="handoffReasons">
+            <!-- Dynamic trigger chips -->
+          </div>
+        </div>
+
+        <!-- AI Prompt Blueprint Preview Accordion -->
+        <div class="dossier-card rounded-2xl overflow-hidden">
+          <button id="togglePromptInlineBtn" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left bg-white hover:bg-[#E6F4F4] transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-[#E6F4F4] border border-[#155E63]/40 flex items-center justify-center text-[#0F3D4C]">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-[#0F3D4C]">Agent System Prompt Blueprint</p>
+                <p class="text-[11px] text-[#275A63]">Inspect &amp; copy the exact prompt powering Luxury Cloud</p>
+              </div>
+            </div>
+            <svg id="promptChevron" class="w-4 h-4 text-[#0F3D4C] transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="promptInlineBody" class="hidden border-t border-[#0F3D4C] bg-[#F2F9F9] p-4 space-y-3">
+            <pre id="systemPromptInlineText" class="text-[11px] font-mono text-[#0F3D4C] whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto bg-white p-3.5 rounded-xl border border-[#155E63]/40"></pre>
+            <button id="copyPromptInlineBtn" type="button" class="w-full py-2 rounded-lg border border-[#0F3D4C] bg-white hover:bg-[#0F3D4C] hover:text-white text-[#0F3D4C] text-xs font-semibold transition-all">
+              Copy System Prompt
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN (60% ~ 7/12): Curated Lead Dossier -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- TOP SUMMARY HEADER: Lead Score Gauge + Quick Actions -->
+        <div class="dossier-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="flex items-center gap-5">
+            <!-- Animated SVG Circular Lead Score Gauge -->
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r="46" fill="none" stroke="#E6F4F4" stroke-width="7.5" />
+                <circle
+                  id="scoreRingProgress"
+                  cx="55" cy="55" r="46"
+                  fill="none"
+                  stroke="#0F3D4C"
+                  stroke-width="7.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="289.03"
+                  stroke-dashoffset="52"
+                />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="scoreValue" class="font-serif text-3xl font-bold text-[#0F3D4C] leading-none tabular-nums">84</span>
+                <span class="text-[9px] uppercase tracking-[0.22em] text-[#275A63] mt-0.5 font-mono">/ 100</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-[#275A63] font-semibold">Curated Lead Dossier</span>
+                <span id="leadTierBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#E6F4F4] text-[#0F3D4C] border border-[#0F3D4C]">
+                  Qualified · Tier I
+                </span>
+              </div>
+              <h2 id="dossierLeadTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-[#0F3D4C] leading-tight">
+                Europe Family Inquiry
+              </h2>
+              <p id="scoreRationale" class="text-xs text-[#275A63] leading-relaxed max-w-md">
+                Strong multi-destination intent with clear travel month, family size, and upscale value cues.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+            <button id="quickCopyReplyBtn" type="button" class="px-4 py-2 rounded-full bg-[#0F3D4C] text-white text-xs font-medium hover:bg-[#155E63] transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#E6F4F4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copy WhatsApp Reply
+            </button>
+            <div class="flex gap-2">
+              <button id="quickSyncBtn" type="button" class="flex-1 px-3.5 py-1.5 rounded-full border border-[#0F3D4C] bg-[#E6F4F4] text-[#0F3D4C] text-xs font-semibold hover:bg-[#0F3D4C] hover:text-white transition-all">
+                Sync to CRM
+              </button>
+              <button id="exportJsonBtn" type="button" class="flex-1 px-3.5 py-1.5 rounded-full border border-[#0F3D4C] bg-white text-[#0F3D4C] text-xs font-medium hover:bg-[#E6F4F4] transition-all">
+                Export JSON
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- A. LEAD QUALIFICATION SUMMARY (2x4 Grid) -->
+        <div class="dossier-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#155E63] font-bold">A. Lead Qualification Summary</p>
+              <h3 class="font-serif text-2xl font-semibold text-[#0F3D4C]">Traveler Intelligence Matrix</h3>
+            </div>
+            <span class="hidden sm:inline-block text-[#275A63] italic font-serif text-base">8 Core Signals</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1">Destination Intent</p>
+              <p id="qualDest" class="text-sm font-semibold text-[#0F3D4C]">Europe (Paris, Switzerland)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1">Travel Month</p>
+              <p id="qualMonth" class="text-sm font-semibold text-[#0F3D4C]">June (10 days)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1">Family Size</p>
+              <p id="qualFamily" class="text-sm font-semibold text-[#0F3D4C]">Family of 4</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1">Trip Type</p>
+              <p id="qualType" class="text-sm font-semibold text-[#0F3D4C]">Multi-Country Family</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1">Luxury Intent</p>
+              <p id="qualLuxury" class="text-sm font-semibold text-[#155E63]">Upscale · Smart 5-Star</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1">Budget Clarity</p>
+              <p id="qualBudget" class="text-sm font-semibold text-[#0F3D4C]">Flexible · Value-Led</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1.5">Urgency Level</p>
+              <span id="qualUrgency" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0F3D4C] text-white">
+                Medium-High
+              </span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F2F9F9] border border-[#155E63]/35">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#275A63] mb-1.5">Missing Info</p>
+              <div id="qualMissing" class="flex flex-wrap gap-1">
+                <!-- Tags rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. CURATED FOLLOW-UP QUESTIONS -->
+        <div class="dossier-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#155E63] font-bold">B. Curated Follow-Up Questions</p>
+              <h3 class="font-serif text-2xl font-semibold text-[#0F3D4C]">High-Value Discovery (3–5)</h3>
+            </div>
+            <button id="copyQuestionsBtn" type="button" class="self-start sm:self-center px-3.5 py-1.5 rounded-full border border-[#0F3D4C] bg-[#E6F4F4] hover:bg-[#0F3D4C] hover:text-white text-[#0F3D4C] text-xs font-semibold transition-all">
+              Copy Questions
+            </button>
+          </div>
+          <ol id="questionsList" class="space-y-3">
+            <!-- Dynamically rendered with "Why we ask" & "Insert into Reply" toggle -->
+          </ol>
+        </div>
+
+        <!-- D. CLIENT REPLY (Teal & White WhatsApp Phone Preview) & C. CRM RECORD -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- D. Client Reply (5/12 on xl) -->
+          <div class="xl:col-span-5 dossier-card rounded-2xl p-5 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-[#275A63]">Number of Passengers</label>
+                <input id="crmPassengers" type="text" class="editorial-input font-medium tabular-nums" />
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#E6F4F4] text-[#0F3D4C] border border-[#0F3D4C]">Advisory Tone</span>
+            </div>
+
+            <!-- Phone-Frame Mockup -->
+            <div class="w-full max-w-[340px] rounded-[2rem] border-4 border-[#0F3D4C] bg-white shadow-phone overflow-hidden flex flex-col">
+              <!-- Phone Top Notch & Header -->
+              <div class="bg-[#0F3D4C] text-white px-4 pt-3 pb-3 flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-white text-[#0F3D4C] flex items-center justify-center font-serif font-bold text-xs shrink-0">
+                  LC
+                </div>
+                <div class="min-w-0 leading-tight">
+                  <div class="flex items-center gap-1">
+                    <p class="text-xs font-semibold truncate">Luxury Cloud Private Desk</p>
+                    <svg class="w-3.5 h-3.5 text-[#E6F4F4] shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                  </div>
+                  <p class="text-[10px] text-[#E6F4F4]">Concierge · Online</p>
+                </div>
+              </div>
+
+              <!-- WhatsApp Message Canvas -->
+              <div class="wa-sunlit-bg p-3.5 min-h-[260px] flex flex-col justify-end">
+                <div class="bg-[#E6F4F4] border border-[#0F3D4C]/30 rounded-2xl rounded-tr-sm p-3.5 shadow-sm">
+                  <p id="clientReplyText" class="text-[12.5px] leading-relaxed text-[#0F3D4C] whitespace-pre-line"></p>
+                  <div class="flex items-center justify-end gap-1 mt-1.5 text-[10px] text-[#275A63]">
+                    <span id="replyTime">11:29 PM</span>
+                    <!-- Double-tick read receipt -->
+                    <svg class="w-3.5 h-3.5 text-[#0F3D4C]" viewBox="0 0 18 18" fill="none">
+                      <path d="M1.5 9.5L5.2 13.2L12.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M5.5 9.5L9.2 13.2L16.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone Footer Copy CTA -->
+              <div class="p-3 bg-white border-t border-[#0F3D4C]/30">
+                <button id="copyReplyBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#0F3D4C] hover:bg-[#155E63] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                  <svg class="w-3.5 h-3.5 text-[#E6F4F4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span id="copyReplyBtnText">Copy Message</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. CRM RECORD (7/12 on xl) -->
+          <div class="xl:col-span-7 dossier-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-[#275A63]">Lead Score</label>
+                <input id="crmScore" type="text" class="editorial-input font-semibold text-[#0F3D4C] font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-[#275A63]">Follow-Up Date</label>
+                <input id="crmFollowUp" type="date" class="editorial-input font-medium font-mono text-xs" />
+              </div>
+              <button id="syncCrmBtn" type="button" class="btn-primary px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-[#E6F4F4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                Sync to Luxury Cloud CRM
+              </button>
+            </div>
+
+            <form id="crmForm" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Lead Name</label>
+                <input id="crmLeadName" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Destination</label>
+                <input id="crmDestination" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Travel Dates</label>
+                <input id="crmDates" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Number of Passengers</label>
+                <input id="crmPassengers" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Budget</label>
+                <input id="crmBudget" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Hotel Preference</label>
+                <input id="crmHotel" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Lead Score</label>
+                <input id="crmScore" type="text" class="editorial-input font-semibold text-brass" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Follow-Up Date</label>
+                <input id="crmFollowUp" type="date" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Assigned Salesperson</label>
+                <input id="crmSalesperson" type="text" class="editorial-input font-medium" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.18em] text-mutedInk">Status</label>
+                <select id="crmStatus" class="editorial-input font-medium bg-transparent cursor-pointer">
+                  <option value="New — Discovery Pending">New — Discovery Pending</option>
+                  <option value="Qualified — Senior Advisor Escalation">Qualified — Senior Advisor Escalation</option>
+                  <option value="Proposal In Preparation">Proposal In Preparation</option>
+                  <option value="Client Review">Client Review</option>
+                  <option value="Confirmed / Booked">Confirmed / Booked</option>
+                </select>
+              </div>
+            </form>
+
+            <!-- Live Timestamped CRM Sync Activity Log -->
+            <div class="mt-6 pt-5 dashed-rule">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-[11px] uppercase tracking-[0.2em] text-[#0F3D4C] font-semibold">CRM Sync Activity Log</h4>
+                <span id="syncLogCount" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#E6F4F4] text-[#0F3D4C] border border-[#0F3D4C]">0 Synced</span>
+              </div>
+              <div id="crmSyncLog" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                <p class="text-xs text-[#275A63] italic py-2">No sync events yet. Edit any dossier field above and click “Sync to Luxury Cloud CRM”.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL FOR SYSTEM PROMPT BLUEPRINT -->
+  <div id="promptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0F3D4C]/60 backdrop-blur-sm">
+    <div class="dossier-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-[#0F3D4C] flex items-center justify-between bg-[#E6F4F4]">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#155E63] font-bold">AI Architecture</p>
+          <h3 class="font-serif text-2xl font-semibold text-[#0F3D4C]">Luxury Cloud Agent System Prompt</h3>
+        </div>
+        <button id="closePromptModalBtn" type="button" class="w-8 h-8 rounded-full hover:bg-white flex items-center justify-center text-[#0F3D4C] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1 bg-white">
+        <pre id="systemPromptModalText" class="text-xs font-mono text-[#0F3D4C] whitespace-pre-wrap leading-relaxed bg-[#F2F9F9] p-4 rounded-xl border border-[#155E63]/40"></pre>
+      </div>
+      <div class="px-6 py-4 border-t border-[#0F3D4C] bg-[#E6F4F4] flex items-center justify-end gap-3">
+        <button id="closePromptModalBtn2" type="button" class="px-4 py-2 rounded-full border border-[#0F3D4C] text-xs font-medium text-[#0F3D4C] bg-white hover:bg-[#F2F9F9] transition-colors">Close</button>
+        <button id="copyPromptModalBtn" type="button" class="btn-primary px-5 py-2 rounded-full text-xs font-semibold">Copy System Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0F3D4C] text-white border border-white shadow-editorial text-xs font-medium">
+      <span class="w-2 h-2 rounded-full bg-[#F5C400]"></span>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // Agent System Prompt Blueprint
+    const SYSTEM_PROMPT = `You are the Luxury Cloud AI Travel Sales Agent — a refined, high-EQ private travel advisor for an ultra-luxury bespoke concierge.
+
+MISSION:
+Process any raw inbound WhatsApp travel inquiry and output a structured, actionable dossier with all five sections below:
+
+A. LEAD QUALIFICATION SUMMARY
+Extract and infer cleanly:
+- Destination intent
+- Travel month & duration
+- Family / party size
+- Trip type (e.g., Multi-Country Family, Honeymoon, Milestone, Island Sanctuary)
+- Luxury intent (e.g., Smart 5-Star Value, Boutique Luxury, Ultra-Luxury)
+- Budget clarity
+- Urgency level (Low / Medium / Medium-High / High Priority)
+- Missing information needed before quoting
+
+B. FOLLOW-UP QUESTIONS (Strictly 3–5 highest-impact questions)
+- Keep them concise, conversational, and high-value — never a long form.
+- Include a brief "Why we ask" rationale for internal advisors.
+
+C. CRM FIELDS
+Populate structured fields ready for CRM ingestion:
+- Lead name, Destination, Travel dates, Number of passengers, Budget, Hotel preference, Lead score (0–100 + tier), Follow-up date, Assigned salesperson, Status.
+
+D. CLIENT REPLY (WhatsApp Draft)
+- Write a warm, brief, advisory WhatsApp message (under 110 words).
+- Position Luxury Cloud as a trusted curator delivering genuine value, never pushy sales copy.
+
+E. HUMAN HANDOFF TRIGGER
+- Explicitly evaluate YES or NO for Senior Travel Advisor escalation.
+- Trigger YES when: multi-country logistics, party size >= 4, ultra-luxury brand requests, milestone trips (honeymoon/anniversary/40th), value-sensitive luxury positioning ("don't want to overpay"), or Lead Score >= 80.`;
+
+    // Preloaded Scenarios with Postcard Metadata
+    const PRESETS = {
+      europe: {
+        text: "Hi, we are planning Europe in June for 10 days. Family of 4. We want good hotels, maybe Paris and Switzerland. Budget is flexible but don’t want to overpay.",
+        coords: "48.8566° N, 2.3522° E · 46.8182° N, 8.2275° E",
+        heroGrad: "#0F3D4C",
+        postcardGrad: "#155E63",
+        stamp: "EU · JUN",
+        ref: "LC-2026-EU4"
+      },
+      amalfi: {
+        text: "Hello! Planning a romantic 7-day honeymoon on the Amalfi Coast and Capri in September. Just the 2 of us. We love boutique 5-star cliffside hotels, private boat transfers, and fine dining. Budget around $15,000.",
+        coords: "40.6333° N, 14.6029° E · AMALFI → CAPRI",
+        heroGrad: "#0A2B36",
+        postcardGrad: "#0F3D4C",
+        stamp: "IT · SEP",
+        ref: "LC-2026-AM2"
+      },
+      maldives: {
+        text: "Hey, we need a luxury overwater pool villa in the Maldives for 5 nights in December. Group of 6 friends celebrating a 40th birthday. Looking for ultra-luxury resorts like Soneva or St. Regis, seaplane transfers.",
+        coords: "3.2028° N, 73.2207° E · INDIAN OCEAN",
+        heroGrad: "#155E63",
+        postcardGrad: "#0F3D4C",
+        stamp: "MV · DEC",
+        ref: "LC-2026-MV6"
+      },
+      kyoto: {
+        text: "Hi, we’d love a peaceful 8-day Kyoto and Tokyo autumn trip in November for a couple. Interested in luxury ryokans with private onsen, kaiseki dining, and a private guide. Budget flexible.",
+        coords: "35.0116° N, 135.7681° E · KYOTO → TOKYO",
+        heroGrad: "#0F3D4C",
+        postcardGrad: "#1D6F74",
+        stamp: "JP · NOV",
+        ref: "LC-2026-JP2"
+      }
+    };
+
+    const syncedLog = [];
+    let currentAnalysis = null;
+    let includedQuestionIndices = new Set([0, 1, 2]);
+
+    // Helper: Iframe-safe copy
+    function copyText(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('Please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    function getTomorrowISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().split('T')[0];
+    }
+
+    // Populate Prompt Blueprint text
+    document.getElementById('systemPromptInlineText').textContent = SYSTEM_PROMPT;
+    document.getElementById('systemPromptModalText').textContent = SYSTEM_PROMPT;
+
+    // Client-side NLP Qualification Engine
+    function analyzeInquiry(rawText) {
+      const text = (rawText || '').trim();
+      const lower = text.toLowerCase();
+
+      const destDict = [
+        'Europe', 'Paris', 'Switzerland', 'Italy', 'Amalfi Coast', 'Amalfi',
+        'Capri', 'Maldives', 'Japan', 'Tokyo', 'Kyoto', 'Dubai', 'Bali',
+        'Greece', 'Santorini', 'London', 'France', 'Spain', 'Safari'
+      ];
+      let matched = destDict.filter(d => lower.includes(d.toLowerCase()));
+      if (matched.includes('Amalfi Coast')) matched = matched.filter(d => d !== 'Amalfi');
+      if (matched.length === 0) matched = ['Bespoke Escape'];
+      const destinationStr = matched.join(', ');
+
+      // Determine postcard theme
+      let theme = PRESETS.europe;
+      if (lower.includes('amalfi') || lower.includes('capri') || lower.includes('italy')) theme = PRESETS.amalfi;
+      else if (lower.includes('maldives')) theme = PRESETS.maldives;
+      else if (lower.includes('kyoto') || lower.includes('tokyo') || lower.includes('japan')) theme = PRESETS.kyoto;
+
+      // Month & Duration
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const foundMonth = months.find(m => lower.includes(m.toLowerCase())) || 'Flexible';
+      const durMatch = text.match(/(\d+)\s*(days?|nights?|weeks?)/i);
+      const durationStr = durMatch ? `${durMatch[1]} ${durMatch[2].toLowerCase()}` : 'Flexible Duration';
+
+      // Party Size
+      let familyStr = 'Unspecified';
+      let pax = 0;
+      const famMatch = lower.match(/(?:family|group|party)\s+of\s+(\d+)/i);
+      const paxMatch = lower.match(/(\d+)\s*(?:people|adults|guests|pax|friends|of us)/i);
+      if (famMatch) {
+        pax = parseInt(famMatch[1], 10);
+        familyStr = lower.includes('family') ? `Family of ${pax}` : `Group of ${pax}`;
+      } else if (paxMatch) {
+        pax = parseInt(paxMatch[1], 10);
+        familyStr = `${pax} Travelers`;
+      } else if (lower.includes('couple') || lower.includes('honeymoon') || lower.includes('2 of us')) {
+        pax = 2;
+        familyStr = 'Couple (2 Adults)';
+      }
+
+      // Trip Type
+      let tripType = 'Private Leisure';
+      if (lower.includes('honeymoon') || lower.includes('romantic')) tripType = 'Luxury Honeymoon';
+      else if (lower.includes('birthday') || lower.includes('celebrating')) tripType = 'Milestone Celebration';
+      else if (lower.includes('family')) tripType = matched.length > 1 ? 'Multi-Country Family' : 'Family Holiday';
+      else if (lower.includes('ryokan') || lower.includes('onsen')) tripType = 'Cultural Immersion';
+      else if (lower.includes('overwater')) tripType = 'Island Sanctuary';
+
+      // Luxury Intent
+      let luxuryIntent = 'Upscale 4★+ / 5★';
+      if (lower.includes('ultra-luxury') || lower.includes('soneva') || lower.includes('st. regis') || lower.includes('ryokan')) {
+        luxuryIntent = 'Ultra-Luxury / Bespoke';
+      } else if (lower.includes('5-star') || lower.includes('boutique') || lower.includes('overwater')) {
+        luxuryIntent = '5-Star Boutique Luxury';
+      } else if (lower.includes('good hotels') && lower.includes('overpay')) {
+        luxuryIntent = 'Upscale · Smart 5-Star Value';
+      }
+
+      // Budget Clarity
+      const budgetMatch = text.match(/(\$[\d,]+(?:\s*-\s*\$?[\d,]+)?|₹[\d,]+)/i);
+      let budgetClarity = 'Not Specified';
+      let crmBudget = 'TBD during discovery';
+      if (budgetMatch) {
+        budgetClarity = `Defined (${budgetMatch[1]})`;
+        crmBudget = `Approx. ${budgetMatch[1]}`;
+      } else if (lower.includes('flexible') && lower.includes('overpay')) {
+        budgetClarity = 'Flexible · Value-Led';
+        crmBudget = 'Flexible (Smart Luxury Value)';
+      } else if (lower.includes('flexible')) {
+        budgetClarity = 'Flexible / Open-Ended';
+        crmBudget = 'Flexible';
+      }
+
+      // Lead Score
+      let score = 44;
+      if (matched[0] !== 'Bespoke Escape') score += 14;
+      if (foundMonth !== 'Flexible') score += 10;
+      if (durMatch) score += 6;
+      if (pax > 0) score += 8;
+      if (budgetMatch) score += 12;
+      else if (lower.includes('flexible')) score += 6;
+      if (lower.includes('honeymoon') || lower.includes('family') || lower.includes('ultra-luxury') || lower.includes('ryokan')) score += 4;
+      score = Math.min(98, Math.max(38, score));
+
+      let tierLabel = 'Qualified · Tier I';
+      let rationale = 'High-intent luxury lead with clear travel window, party profile, and premium hotel cues.';
+      if (score < 80 && score >= 65) {
+        tierLabel = 'Active · Tier II';
+        rationale = 'Solid inquiry with clear intent; complete discovery questions to lock dates and budget.';
+      } else if (score < 65) {
+        tierLabel = 'Nurture · Tier III';
+        rationale = 'Early-stage inquiry missing key trip parameters. Send brief discovery prompts.';
+      }
+
+      // Urgency
+      let urgency = 'Medium';
+      if (['May','June','July','November','December'].includes(foundMonth)) urgency = 'Medium-High';
+      if (lower.includes('honeymoon') || lower.includes('celebrating') || score >= 90) urgency = 'High Priority';
+
+      // Missing Info
+      const missing = [];
+      if (!budgetMatch) missing.push('Budget Range');
+      if (foundMonth === 'Flexible' || !text.match(/\d{1,2}\s*(st|nd|rd|th)/i)) missing.push('Exact Dates');
+      if (lower.includes('family')) missing.push('Kids’ Ages');
+      if (!lower.includes('flight')) missing.push('Departure City');
+
+      // Handoff Trigger
+      const triggers = [];
+      if (matched.length >= 2) triggers.push('Multi-city routing');
+      if (pax >= 4) triggers.push(`Party of ${pax}`);
+      if (lower.includes('overpay')) triggers.push('Value-sensitive luxury');
+      if (lower.includes('ultra-luxury') || lower.includes('soneva') || lower.includes('st. regis')) triggers.push('Ultra-luxury brand');
+      if (lower.includes('honeymoon') || lower.includes('celebrating')) triggers.push('Milestone occasion');
+      if (score >= 80) triggers.push('Lead score ≥ 80');
+
+      const handoffYes = triggers.length >= 2 || score >= 80;
+      let assigned = 'Aanya Mehta (Senior Advisor)';
+      if (lower.includes('europe') || lower.includes('paris') || lower.includes('switzerland') || lower.includes('amalfi')) {
+        assigned = 'Rohan Kapoor (Europe Specialist)';
+      } else if (lower.includes('maldives')) {
+        assigned = 'Meera Nair (Island Concierge Lead)';
+      } else if (lower.includes('kyoto') || lower.includes('japan')) {
+        assigned = 'Kenji Sato (Asia Bespoke Lead)';
+      }
+
+      const handoffBrief = handoffYes
+        ? `Escalate to ${assigned}. This dossier exhibits ${triggers.slice(0, 2).join(' and ').toLowerCase()}. Advisor should curate hotel comparisons highlighting complimentary perks, upgrades, and seamless private transfers.`
+        : `Keep in AI Concierge Queue until missing travel dates and investment range are confirmed.`;
+
+      // Curated Follow-Up Questions (with "Why we ask")
+      const questions = [];
+      if (lower.includes('family')) {
+        questions.push({
+          q: 'Could you share the ages of your children so we can recommend ideal connecting suites or family-friendly luxury properties?',
+          why: 'Determines room configuration & age-matched experiences'
+        });
+      }
+      questions.push({
+        q: `Do you have preferred travel dates in ${foundMonth !== 'Flexible' ? foundMonth : 'mind'}, and will you need international flights included?`,
+        why: 'Checks peak-season availability & airfare optimization'
+      });
+      if (!budgetMatch) {
+        questions.push({
+          q: 'To deliver exceptional value without overpaying, do you have a comfortable investment range in mind (per night or total trip)?',
+          why: 'Calibrates hotel tier & prevents mismatched proposals'
+        });
+      } else {
+        questions.push({
+          q: 'Would you prefer we prioritize iconic palace/cliffside suites or balance boutique stays with private curated experiences?',
+          why: 'Aligns allocation between accommodation vs. experiences'
+        });
+      }
+      if (matched.length >= 2) {
+        questions.push({
+          q: `Between ${matched.slice(0, 2).join(' and ')}, would you prefer a relaxed two-base itinerary or adding a scenic stop in between?`,
+          why: 'Finalizes pacing & rail vs. private transfer routing'
+        });
+      } else {
+        questions.push({
+          q: 'Are there any special dining preferences, pace cues, or milestone moments we should weave into your stay?',
+          why: 'Unlocks high-touch concierge personalization'
+        });
+      }
+
+      let leadName = `${matched[0]} ${tripType}`;
+      if (lower.includes('family') && lower.includes('europe')) leadName = 'Europe Family Inquiry';
+
+      return {
+        destinationStr, foundMonth, durationStr, familyStr, tripType,
+        luxuryIntent, budgetClarity, crmBudget, urgency, missing,
+        score, tierLabel, rationale, handoffYes, triggers,
+        assigned, handoffBrief, questions: questions.slice(0, 4),
+        leadName, theme, matched
+      };
+    }
+
+    function buildClientReply(data) {
+      const selectedQs = data.questions
+        .filter((_, idx) => includedQuestionIndices.has(idx))
+        .map((item, i) => `${i + 1}. ${item.q}`)
+        .join('\n');
+
+      const qBlock = selectedQs
+        ? `\n\nTo curate a seamless ${data.durationStr} itinerary with exceptional hotels and genuine value, could you quickly share:\n${selectedQs}`
+        : '';
+
+      return `Hello! Thank you for writing to Luxury Cloud — ${data.destinationStr} in ${data.foundMonth !== 'Flexible' ? data.foundMonth : 'your preferred season'} sounds wonderful.${qBlock}\n\nOnce confirmed, our private desk will share a tailored shortlist of stays and experiences. We look forward to crafting this with you.\n\nWarm regards,\nLuxury Cloud Private Desk`;
+    }
+
+    function renderDossier(data) {
+      currentAnalysis = data;
+
+      // Hero Strip & Postcard
+      document.getElementById('heroStrip').style.background = data.theme.heroGrad;
+      document.getElementById('heroCoords').textContent = data.theme.coords;
+      document.getElementById('heroSeasonBadge').textContent = `${data.foundMonth} · ${data.durationStr}`;
+      document.getElementById('heroTitle').innerHTML = `${data.destinationStr} <span class="italic font-normal text-brassLight">Private Dossier</span>`;
+      document.getElementById('dossierRef').textContent = data.theme.ref;
+
+      document.getElementById('postcardVisual').style.background = data.theme.postcardGrad;
+      document.getElementById('postcardStamp').textContent = data.theme.stamp;
+      document.getElementById('postcardSub').textContent = data.tripType;
+      document.getElementById('postcardDest').textContent = data.matched.slice(0, 2).join(' → ');
+      document.getElementById('postcardDuration').textContent = data.durationStr;
+
+      // Lead Score Gauge
+      const circumference = 2 * Math.PI * 46; // 289.03
+      const offset = circumference - (data.score / 100) * circumference;
+      const ring = document.getElementById('scoreRingProgress');
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = data.score >= 80 ? '#B89352' : '#1B3B48';
+      document.getElementById('scoreValue').textContent = data.score;
+      document.getElementById('leadTierBadge').textContent = data.tierLabel;
+      document.getElementById('dossierLeadTitle').textContent = data.leadName;
+      document.getElementById('scoreRationale').textContent = data.rationale;
+
+      // Handoff Trigger Card
+      const handoffCard = document.getElementById('handoffCard');
+      const handoffBadge = document.getElementById('handoffBadge');
+      if (data.handoffYes) {
+        handoffCard.className = 'rounded-2xl p-5 sm:p-6 border-2 border-[#0F3D4C] bg-[#E6F4F4] shadow-editorial transition-all';
+        handoffBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0F3D4C] text-white shrink-0';
+        handoffBadge.textContent = 'Escalate';
+        document.getElementById('handoffTitle').textContent = 'Senior Travel Advisor Escalation';
+      } else {
+        handoffCard.className = 'rounded-2xl p-5 sm:p-6 border-2 border-[#155E63] bg-white shadow-editorial transition-all';
+        handoffBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#155E63] text-white shrink-0';
+        handoffBadge.textContent = 'AI Queue';
+        document.getElementById('handoffTitle').textContent = 'Retain in AI Concierge Queue';
+      }
+      document.getElementById('handoffBrief').textContent = data.handoffBrief;
+      document.getElementById('handoffReasons').innerHTML = data.triggers.map(t =>
+        `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white border border-[#0F3D4C] text-[#0F3D4C]">${t}</span>`
+      ).join('');
+
+      // A. Qualification Grid
+      document.getElementById('qualDest').textContent = data.destinationStr;
+      document.getElementById('qualMonth').textContent = `${data.foundMonth} (${data.durationStr})`;
+      document.getElementById('qualFamily').textContent = data.familyStr;
+      document.getElementById('qualType').textContent = data.tripType;
+      document.getElementById('qualLuxury').textContent = data.luxuryIntent;
+      document.getElementById('qualBudget').textContent = data.budgetClarity;
+      document.getElementById('qualUrgency').textContent = data.urgency;
+      document.getElementById('qualMissing').innerHTML = data.missing.map(m =>
+        `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white border border-[#0F3D4C] text-[#0F3D4C]">${m}</span>`
+      ).join('');
+
+      // B. Curated Follow-Up Questions
+      renderQuestions(data);
+
+      // D. Client Reply
+      document.getElementById('clientReplyText').textContent = buildClientReply(data);
+      document.getElementById('replyTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // C. CRM Fields
+      document.getElementById('crmLeadName').value = data.leadName;
+      document.getElementById('crmDestination').value = data.destinationStr;
+      document.getElementById('crmDates').value = `${data.foundMonth} · ${data.durationStr}`;
+      document.getElementById('crmPassengers').value = data.familyStr;
+      document.getElementById('crmBudget').value = data.crmBudget;
+      document.getElementById('crmHotel').value = data.luxuryIntent;
+      document.getElementById('crmScore').value = `${data.score} / 100 (${data.tierLabel})`;
+      document.getElementById('crmFollowUp').value = getTomorrowISO();
+      document.getElementById('crmSalesperson').value = data.assigned;
+      document.getElementById('crmStatus').value = data.handoffYes ? 'Qualified — Senior Advisor Escalation' : 'New — Discovery Pending';
+    }
+
+    function renderQuestions(data) {
+      document.getElementById('questionsList').innerHTML = data.questions.map((item, idx) => {
+        const active = includedQuestionIndices.has(idx);
+        return `
+          <li class="p-3.5 rounded-xl border ${active ? 'border-[#0F3D4C] bg-[#E6F4F4]' : 'border-[#155E63]/35 bg-white'} flex items-start justify-between gap-3 transition-all">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#0F3D4C] text-white font-serif font-semibold text-sm flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <div>
+                <p class="text-[13px] font-medium text-[#0F3D4C] leading-relaxed">${item.q}</p>
+                <p class="text-[11px] text-[#155E63] mt-1 italic font-serif text-[13px]">Why we ask: ${item.why}</p>
+              </div>
+            </div>
+            <button type="button" data-qidx="${idx}" class="toggle-q-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold border transition-all ${active ? 'bg-[#0F3D4C] text-white border-[#0F3D4C]' : 'bg-white text-[#0F3D4C] border-[#0F3D4C] hover:bg-[#E6F4F4]'}">
+              ${active ? 'In Reply ✓' : '+ Insert'}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.toggle-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-qidx'), 10);
+          if (includedQuestionIndices.has(idx)) includedQuestionIndices.delete(idx);
+          else includedQuestionIndices.add(idx);
+          renderQuestions(currentAnalysis);
+          document.getElementById('clientReplyText').textContent = buildClientReply(currentAnalysis);
+        });
+      });
+    }
+
+    // Event Bindings
+    const inquiryInput = document.getElementById('inquiryInput');
+    inquiryInput.addEventListener('input', () => {
+      document.getElementById('charCount').textContent = `${inquiryInput.value.length} chars`;
+    });
+
+    document.querySelectorAll('.preset-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-pill').forEach(b => {
+          b.className = 'preset-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#E6F4F4] text-[#0F3D4C] border border-[#155E63]/40 hover:border-[#0F3D4C] transition-all';
+        });
+        btn.className = 'preset-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0F3D4C] text-white border border-[#0F3D4C] transition-all';
+        const key = btn.getAttribute('data-preset');
+        inquiryInput.value = PRESETS[key].text;
+        document.getElementById('charCount').textContent = `${inquiryInput.value.length} chars`;
+        includedQuestionIndices = new Set([0, 1, 2]);
+        runAnalyze();
+      });
+    });
+
+    function runAnalyze() {
+      const btnText = document.getElementById('analyzeBtnText');
+      btnText.textContent = 'Preparing Dossier...';
+      setTimeout(() => {
+        const result = analyzeInquiry(inquiryInput.value);
+        renderDossier(result);
+        btnText.textContent = 'Analyze & Prepare Dossier';
+        showToast('Dossier refreshed with live insights');
+      }, 280);
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', runAnalyze);
+
+    // Copy handlers
+    const copyReplyAction = () => copyText(document.getElementById('clientReplyText').textContent, 'WhatsApp reply copied to clipboard');
+    document.getElementById('copyReplyBtn').addEventListener('click', copyReplyAction);
+    document.getElementById('quickCopyReplyBtn').addEventListener('click', copyReplyAction);
+    document.getElementById('copyQuestionsBtn').addEventListener('click', () => {
+      if (!currentAnalysis) return;
+      const txt = currentAnalysis.questions.map((x, i) => `${i + 1}. ${x.q}`).join('\n');
+      copyText(txt, 'Follow-up questions copied');
+    });
+
+    // Prompt Accordion & Modal
+    const promptBody = document.getElementById('promptInlineBody');
+    document.getElementById('togglePromptInlineBtn').addEventListener('click', () => {
+      promptBody.classList.toggle('hidden');
+      document.getElementById('promptChevron').classList.toggle('rotate-180');
+    });
+    document.getElementById('copyPromptInlineBtn').addEventListener('click', () => copyText(SYSTEM_PROMPT, 'Agent System Prompt copied'));
+
+    // Font Pairing Switcher
+    const FONT_PAIRINGS = {
+      fraunces: {
+        serif: "'Fraunces'",
+        sans: "'DM Sans'",
+        mono: "'JetBrains Mono'",
+        optical: "'SOFT' 45, 'WONK' 1",
+        label: 'Fraunces + DM Sans'
+      },
+      bodoni: {
+        serif: "'Bodoni Moda'",
+        sans: "'Manrope'",
+        mono: "'JetBrains Mono'",
+        optical: "'opsz' 72",
+        label: 'Bodoni Moda + Manrope'
+      },
+      instrument: {
+        serif: "'Instrument Serif'",
+        sans: "'Inter'",
+        mono: "'JetBrains Mono'",
+        optical: "normal",
+        label: 'Instrument Serif + Inter'
+      }
+    };
+
+    document.querySelectorAll('.font-pair-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pairKey = btn.getAttribute('data-font-pair');
+        const pair = FONT_PAIRINGS[pairKey];
+        if (!pair) return;
+
+        document.documentElement.style.setProperty('--font-serif', pair.serif);
+        document.documentElement.style.setProperty('--font-sans', pair.sans);
+        document.documentElement.style.setProperty('--font-mono', pair.mono);
+        document.documentElement.style.setProperty('--serif-optical', pair.optical);
+
+        document.querySelectorAll('.font-pair-btn').forEach(b => {
+          b.className = 'font-pair-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-[#0F3D4C] hover:bg-white transition-all';
+        });
+        btn.className = 'font-pair-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0F3D4C] text-white transition-all';
+        showToast(`Typography switched to ${pair.label}`);
+      });
+    });
+
+    const promptModal = document.getElementById('promptModal');
+    const toggleModal = (open) => {
+      promptModal.classList.toggle('hidden', !open);
+      promptModal.classList.toggle('flex', open);
+    };
+    document.getElementById('openPromptModalBtn').addEventListener('click', () => toggleModal(true));
+    document.getElementById('closePromptModalBtn').addEventListener('click', () => toggleModal(false));
+    document.getElementById('closePromptModalBtn2').addEventListener('click', () => toggleModal(false));
+    document.getElementById('copyPromptModalBtn').addEventListener('click', () => copyText(SYSTEM_PROMPT, 'Agent System Prompt copied'));
+
+    // CRM Sync
+    function getCrmPayload() {
+      return {
+        lead_name: document.getElementById('crmLeadName').value,
+        destination: document.getElementById('crmDestination').value,
+        travel_dates: document.getElementById('crmDates').value,
+        passengers: document.getElementById('crmPassengers').value,
+        budget: document.getElementById('crmBudget').value,
+        hotel_preference: document.getElementById('crmHotel').value,
+        lead_score: document.getElementById('crmScore').value,
+        follow_up_date: document.getElementById('crmFollowUp').value,
+        assigned_salesperson: document.getElementById('crmSalesperson').value,
+        status: document.getElementById('crmStatus').value,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      };
+    }
+
+    function syncToCrm() {
+      const record = getCrmPayload();
+      syncedLog.unshift(record);
+      document.getElementById('syncLogCount').textContent = `${syncedLog.length} Synced`;
+      document.getElementById('crmSyncLog').innerHTML = syncedLog.map(item => `
+        <div class="p-3 rounded-xl bg-[#E6F4F4] border border-[#0F3D4C]/40 flex items-center justify-between gap-2 animate-fade-up">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-[#0F3D4C] truncate">${item.lead_name}</p>
+            <p class="text-[11px] text-[#275A63] truncate">${item.destination} · ${item.passengers} · ${item.timestamp}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#0F3D4C] text-white shrink-0">Synced</span>
+        </div>
+      `).join('');
+      showToast(`Synced "${record.lead_name}" to CRM`);
+    }
+
+    document.getElementById('syncCrmBtn').addEventListener('click', syncToCrm);
+    document.getElementById('quickSyncBtn').addEventListener('click', syncToCrm);
+
+    // Export JSON
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ active_dossier: getCrmPayload(), sync_log: syncedLog }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `luxury-cloud-dossier-${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Dossier JSON exported');
+    });
+
+    // Initial Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDossier(analyzeInquiry(inquiryInput.value));
+    });
+  </script>
+</body>
+</html>
